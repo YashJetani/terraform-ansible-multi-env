@@ -1,0 +1,30 @@
+- 
+  name: install nginx using roles
+  hosts: servers
+  become: yes
+  roles:  # import the nginx-role which you create
+    - nginx-role
+    # - another-role
+
+    
+# inside the roles folder run the command : 'ansible-galaxy init nginx-role'
+# when you create a ansible-galaxy there is a multiple folder was created , now another works of installation is doing in that file
+
+# roles/tasks/main.yml
+-
+  - name: install nginx
+    apt: 
+      name: nginx
+      state: latest
+
+  - name: enable nginx
+    service: 
+      name: nginx
+      enabled: yes
+  - name: copy webpage
+    copy:
+      src: index.html
+      dest: /var/www/html
+
+# roles/files/  create index.html
+
